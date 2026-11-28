@@ -353,6 +353,8 @@ namespace ExtraSlots
                 selectedFrame.sizeDelta = equipmentBackground.sizeDelta + Vector2.one * 26f;
                 selectedFrame.anchoredPosition = equipmentBackground.anchoredPosition;
             }
+
+            Compatibility.PathOfValheimanCompat.UpdateButtonPosition();
         }
 
         internal static void SetSlotElement(InventoryElement element, Slot slot, bool regularInventoryUnfitsForDragItem)
