@@ -36,6 +36,8 @@ namespace ExtraSlots.Compatibility
             RequipMeCompat.CheckForCompatibility();
 
             ZenUICompat.CheckForCompatibility();
+
+            PathOfValheimanCompat.CheckForCompatibility();
         }
 
         internal static void RemoveHarmonyPatch(this Assembly assembly, Type patchedType, string patchedMethod, string patcherClassName, string patcherClassMethod, string reason)

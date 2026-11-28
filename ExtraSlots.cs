@@ -32,6 +32,7 @@ namespace ExtraSlots
     [BepInDependency(Compatibility.Recycle_N_Reclaim.GUID, BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency(Compatibility.RequipMeCompat.GUID, BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency(Compatibility.ZenUICompat.GUID, BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency(Compatibility.PathOfValheimanCompat.GUID, BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("_shudnal.ConditionalConfigSync", BepInDependency.DependencyFlags.HardDependency)]
     [BepInPlugin(pluginID, pluginName, pluginVersion)]
     public class ExtraSlots : BaseUnityPlugin
@@ -352,6 +353,7 @@ namespace ExtraSlots
 
         private void OnDestroy()
         {
+            Compatibility.PathOfValheimanCompat.Shutdown();
             Compatibility.EpicLootCompat.UnregisterCompatibility();
             Config.Save();
             instance = null;
