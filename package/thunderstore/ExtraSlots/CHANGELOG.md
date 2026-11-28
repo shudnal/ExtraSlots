@@ -1,3 +1,6 @@
+# 1.2.25
+* Added a configurable Skills button for Path of Valheiman. Open the gem skill board from the equipment panel without enabling Path of Valheiman's equipment slots.
+
 # 1.2.24
 * Added optional vanilla hotbar row switching. Hold a key to show another row, or select a persistent row with hotkeys, the mouse wheel, or the controller's alternate-action button and D-pad Left/Right. Keyboard and gamepad switching can be enabled independently. The Hotbar radial menu shows items from the selected row. Switching rows plays inventory sounds, with a distinct effect when returning to the first row.
 
@@ -406,4 +409,4 @@
 * valheim plus better compatibility yet it's recommended to disable inventory section
 
 # 1.0.0
- * Initial Release
+* Initial Release
