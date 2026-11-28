@@ -62,12 +62,14 @@ internal static class PathOfValheimanCompat
                 postfix: Patch(nameof(HidePostfix)));
             harmony.Patch(AccessTools.Method(typeof(InventoryGui), nameof(InventoryGui.OnDestroy)),
                 prefix: Patch(nameof(DestroyPrefix)));
+            HarmonyMethod blockCrafting = new HarmonyMethod(AccessTools.DeclaredMethod(typeof(PathOfValheimanCompat), nameof(AllowCrafting)))
+                { before = new[] { GUID }, priority = Priority.First };
             harmony.Patch(AccessTools.Method(typeof(InventoryGui), nameof(InventoryGui.OnCraftPressed)),
-                prefix: Patch(nameof(AllowCrafting)));
+                prefix: blockCrafting);
             harmony.Patch(AccessTools.Method(typeof(InventoryGui), nameof(InventoryGui.OnRepairPressed)),
-                prefix: Patch(nameof(AllowCrafting)));
+                prefix: blockCrafting);
             harmony.Patch(AccessTools.Method(typeof(InventoryGui), nameof(InventoryGui.UpdateRecipeGamepadInput)),
-                prefix: Patch(nameof(AllowCrafting)));
+                prefix: blockCrafting);
             available = true;
             ExtraSlots.LogInfo("Path of Valheiman Skills compatibility enabled.");
         }
