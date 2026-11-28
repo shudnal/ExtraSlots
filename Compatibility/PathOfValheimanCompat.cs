@@ -1,6 +1,7 @@
 using System;
 using System.Reflection;
 using BepInEx.Bootstrap;
+using BepInEx.Configuration;
 using HarmonyLib;
 using TMPro;
 using UnityEngine;
@@ -13,6 +14,9 @@ internal static class PathOfValheimanCompat
 {
     internal const string GUID = "treextr.pathofvalheiman";
 
+    private static ConfigEntry<bool> showSkillsButton;
+    private static ConfigEntry<Vector2> skillsButtonOffset;
+
     private static ConstructorInfo boardConstructor;
     private static FieldInfo currentBoard;
     private static PropertyInfo boardRoot;
@@ -24,6 +28,13 @@ internal static class PathOfValheimanCompat
 
     internal static void CheckForCompatibility()
     {
+        showSkillsButton = ExtraSlots.instance.Config.Bind("Mods compatibility", "Path of Valheiman - Show Skills button", true,
+            "Show the Skills button below the equipment panel when Path of Valheiman is installed.");
+        skillsButtonOffset = ExtraSlots.instance.Config.Bind("Mods compatibility", "Path of Valheiman - Skills button offset", Vector2.zero,
+            "Offset from the default Skills button position. Positive X moves the button right. Positive Y moves it down.");
+        showSkillsButton.SettingChanged += (sender, args) => view?.UpdateButtonVisibility();
+        skillsButtonOffset.SettingChanged += (sender, args) => UpdateButtonPosition();
+
         if (ExtraSlots.IsDedicated || !Chainloader.PluginInfos.TryGetValue(GUID, out var plugin))
             return;
 
@@ -203,7 +214,7 @@ internal static class PathOfValheimanCompat
 
         internal void EnsureButton()
         {
-            if (button || !EquipmentPanel.equipmentBackground)
+            if (button || !showSkillsButton.Value || !EquipmentPanel.equipmentBackground)
                 return;
 
             // Create a text button using the native Craft tab's visual style.
@@ -258,8 +269,18 @@ internal static class PathOfValheimanCompat
                 return;
 
             // The equipment background is centered on its rectangle with top-left anchors.
+            Vector2 offset = skillsButtonOffset.Value;
             buttonRect.anchoredPosition = panel.anchoredPosition
-                + new Vector2(-panel.sizeDelta.x * 0.5f, -panel.sizeDelta.y * 0.5f - 6f);
+                + new Vector2(-panel.sizeDelta.x * 0.5f - 5f + offset.x, -panel.sizeDelta.y * 0.5f - 10f - offset.y);
+        }
+
+        internal void UpdateButtonVisibility()
+        {
+            if (!showSkillsButton.Value)
+                CloseSkills();
+
+            if (button)
+                button.gameObject.SetActive(showSkillsButton.Value);
         }
 
         private void UpdateLabel()
@@ -361,7 +382,7 @@ internal static class PathOfValheimanCompat
 
         internal void Update()
         {
-            if (button)
+            if (button && showSkillsButton.Value)
                 button.interactable = Open || CanOpen;
 
             if (!Open)
